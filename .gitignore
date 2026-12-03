@@ -21,11 +21,27 @@ venv/
 .gazebo/
 gazebo_gui.ini
 
+# Temporary backups and archives
+*.bak
+*.old
+*.orig
+*.swp
+*.swo
+*.tar
+*.tar.gz
+*.zip
+
+# Local secrets
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ed25519
+
 # IDE / editor
 .vscode/
 .idea/
-*.swp
-*.swo
 *~
 
 # OS
