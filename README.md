@@ -62,7 +62,7 @@ Clona el repositorio y entra en el workspace:
 
 ```bash
 git clone https://github.com/GerardOlivera/Robot-de-clasificaci-n-CNN-ros-noetic.git
-cd Robot-de-clasificaci-n-CNN-ros-noetic/ProyectoFinalClasificadorCNN/catkin_ws
+cd Robot-de-clasificaci-n-CNN-ros-noetic/catkin_ws
 ```
 
 Carga ROS Noetic y compila:
