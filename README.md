@@ -1,88 +1,112 @@
-# Robot de clasificación de residuos con ROS Noetic
+# ProyectoFinalClasificadorCNN
 
-Proyecto de robótica móvil para desarrollar y simular un robot autónomo que patrulla un laboratorio, detecta personas y residuos, recoge los residuos físicamente y los transporta a contenedores según su categoría.
+Robot móvil autónomo para detectar, recoger y clasificar residuos en un laboratorio simulado, desarrollado con ROS Noetic y Gazebo Classic.
 
-## Objetivos del proyecto
+## Objetivo
 
-- Patrullar el entorno de laboratorio mediante navegación autónoma.
-- Detectar personas y residuos usando la cámara RGB.
-- Utilizar LiDAR 2D para detectar obstáculos y apoyar la evitación de colisiones.
-- Clasificar residuos en cuatro categorías: cartón, bolsas plásticas, botellas plásticas y papel.
-- Acercarse a los residuos, recogerlos con el manipulador y depositarlos en el contenedor correspondiente.
-- Priorizar la seguridad de las personas durante la navegación.
+El robot patrulla el entorno, detecta personas y residuos, evita obstáculos y personas, recoge físicamente los residuos con su manipulador y los transporta hasta el contenedor correspondiente.
 
-## Plataforma
+## Clases de residuos
+
+- Cartón
+- Bolsas plásticas
+- Botellas plásticas
+- Papel
+
+## Arquitectura general
+
+- **Plataforma móvil:** TurtleBot3 Waffle Pi.
+- **Manipulación:** OpenManipulator-X.
+- **Percepción:** cámara RGB para reconocer personas y residuos; LiDAR 2D para detectar obstáculos y estimar distancias. No se presupone que la cámara RGB proporcione profundidad.
+- **Navegación:** ROS Navigation Stack, AMCL y move_base.
+- **Simulación:** Gazebo Classic.
+- **Comportamiento:** coordinación de patrulla, evasión, clasificación, recogida y depósito.
+
+La seguridad de las personas tiene prioridad: el robot debe detenerse o replantear su trayectoria cuando detecta una persona en su recorrido.
+
+## Entorno de desarrollo
 
 - Ubuntu 20.04
 - ROS Noetic
 - Gazebo Classic 11
 - Catkin
-- TurtleBot3 Waffle Pi
-- OpenManipulator-X
-- Cámara RGB y LiDAR 2D
-- Simulación desarrollada en WSL2/WSLg
+- Python 3
+- OpenCV
 
-> La cámara del proyecto es RGB; no se debe asumir que proporciona información de profundidad.
+## Estructura del repositorio
 
-## Estructura
+```text
+ProyectoFinalClasificadorCNN/
+├── catkin_ws/
+│   └── src/
+│       ├── clasificador_behavior/
+│       ├── clasificador_description/
+│       ├── clasificador_gazebo/
+│       ├── clasificador_manipulation/
+│       ├── clasificador_navigation/
+│       ├── clasificador_perception/
+│       ├── gazebo_sfm_plugin/
+│       ├── turtlebot3/
+│       ├── turtlebot3_simulations/
+│       ├── open_manipulator/
+│       └── ...
+├── documentacion/
+├── recursos/
+├── resultados/
+└── README.md
+```
 
-El repositorio contiene el workspace Catkin en `catkin_ws/`. Los paquetes propios del proyecto se encuentran en `catkin_ws/src/`:
+## Preparación del espacio de trabajo
 
-- `clasificador_behavior`: coordinación del comportamiento general y la clasificación.
-- `clasificador_description`: descripción del robot y sus componentes.
-- `clasificador_gazebo`: mundo y elementos de simulación.
-- `clasificador_manipulation`: integración del mecanismo de manipulación.
-- `clasificador_navigation`: configuración y lógica de navegación.
-- `clasificador_perception`: percepción y recursos de clasificación.
-- `gazebo_sfm_plugin`: plugin de simulación de personas.
-
-También se incluyen dependencias y paquetes de soporte del ecosistema TurtleBot3 y OpenManipulator.
-
-## Preparación del entorno
-
-Instalar ROS Noetic y las dependencias requeridas por los paquetes del workspace. Después, ejecutar:
+Clona el repositorio y entra en el workspace:
 
 ```bash
-cd ~/ProyectoFinalClasificadorCNN/catkin_ws
+git clone https://github.com/GerardOlivera/Robot-de-clasificaci-n-CNN-ros-noetic.git
+cd Robot-de-clasificaci-n-CNN-ros-noetic/ProyectoFinalClasificadorCNN/catkin_ws
+```
+
+Carga ROS Noetic y compila:
+
+```bash
 source /opt/ros/noetic/setup.bash
-rosdep install --from-paths src --ignore-src -r -y
 catkin_make -j1 -l1
 source devel/setup.bash
 ```
 
-## Ejecución
+> La compilación y ejecución deben verificarse en el equipo de desarrollo con las dependencias ROS instaladas. Este README no afirma que todos los paquetes hayan superado todavía una prueba integral.
 
-Con el entorno ROS y el workspace cargados:
+## Lanzamientos principales
+
+Desde una terminal con el entorno ROS y el workspace cargados:
 
 ```bash
 roslaunch clasificador_gazebo laboratorio.launch
 ```
 
-Para iniciar la navegación:
+Para iniciar navegación:
 
 ```bash
 roslaunch clasificador_navigation navigation.launch
 ```
 
-Para iniciar la patrulla autónoma:
+Para iniciar la autonomía:
 
 ```bash
 roslaunch clasificador_navigation autonomia.launch
 ```
 
-Los nodos y lanzadores pueden evolucionar durante el desarrollo. Consultar los archivos `launch/` de cada paquete para conocer sus argumentos y dependencias.
+El paquete de comportamiento también contiene el lanzamiento del sistema completo:
 
-## Datos y modelos
+```bash
+roslaunch clasificador_behavior sistema_completo.launch
+```
 
-Los datasets, modelos entrenados y recursos de simulación deben conservarse junto a sus archivos de configuración cuando sean necesarios para reproducir las pruebas. Revisar las licencias de los recursos de terceros antes de redistribuirlos.
+Los lanzamientos pueden requerir parámetros, dependencias y configuración adicional según el estado del entorno de simulación.
+
+## Documentación y recursos
+
+La carpeta `documentacion/` reúne notas de arquitectura, distribución del laboratorio y configuración. Las carpetas `recursos/` y `resultados/` contienen material auxiliar del proyecto.
 
 ## Estado
 
-Proyecto en desarrollo. La publicación del código no implica que todos los módulos estén terminados ni que el sistema completo haya sido validado de extremo a extremo.
-
-## Consideraciones para contribuciones
-
-- No subir carpetas generadas como `build/`, `devel/` o `install/`.
-- No subir credenciales, tokens, claves privadas ni archivos locales sensibles.
-- No incorporar archivos de respaldo temporales (`.bak`, `.old`).
-- Mantener las dependencias de terceros y sus licencias correspondientes.
+Proyecto en desarrollo. La presencia de archivos en el repositorio no implica que todas las funciones estén integradas, compiladas o validadas de extremo a extremo.
