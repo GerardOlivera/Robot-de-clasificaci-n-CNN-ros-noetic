@@ -1,0 +1,56 @@
+PAQUETES EXTERNOS Y RECURSOS DE TERCEROS
+==========================================
+
+OBJETIVO
+--------
+Este archivo identifica software de terceros que puede necesitar el proyecto.
+Estos paquetes NO deben copiarse como código fuente dentro de este repositorio.
+Cada usuario debe instalarlos desde sus repositorios oficiales, paquetes del
+sistema o instrucciones de sus mantenedores, verificando que la versión sea
+compatible con Ubuntu 20.04, ROS Noetic y Gazebo Classic 11.
+
+PAQUETES DE ROBOT BASE
+----------------------
+- TurtleBot3.
+- turtlebot3_description.
+- Paquetes TurtleBot3 de simulación, navegación y SLAM que requiera la
+  configuración seleccionada.
+
+MANIPULADOR
+-----------
+- OpenManipulator / OpenManipulator-X.
+- open_manipulator_msgs.
+- Paquetes ROBOTIS de descripción, control y simulación del manipulador.
+- robotis_manipulator y dependencias asociadas, si las requiere la versión
+  utilizada.
+- MoveIt y los componentes de integración que correspondan.
+
+GAZEBO Y SIMULACION
+-------------------
+- gazebo_ros y gazebo_msgs.
+- roboticsgroup_gazebo_plugins / roboticsgroup_upatras_gazebo_plugins,
+  si el mundo o los modelos los utilizan.
+- gazebo_ros_link_attacher, si la recogida requiere acoplar/desacoplar modelos.
+- gazebo_sfm_plugin y LightSFM (lightsfm), si se utiliza la simulación de
+  peatones basada en Social Force Model.
+
+RECURSOS 3D Y OTROS ACTIVOS
+---------------------------
+Los modelos, meshes, texturas, fuentes, datasets o pesos descargados de
+terceros no son creación propia. Antes de distribuirlos se debe comprobar su
+licencia y atribución. Si no se pueden redistribuir, se documentará su origen
+y la forma de obtenerlos, sin incluirlos en el repositorio.
+
+REGLA DE CLASIFICACION
+---------------------
+Un paquete se considerará dependencia externa si fue desarrollado y mantenido
+por un tercero y el proyecto solo lo instala, configura o utiliza.
+Los nodos, launch, parámetros, modelos y modificaciones creados para este
+proyecto se documentarán como desarrollo propio, siempre que no sean copias
+de código o recursos de terceros.
+
+VALIDACION PENDIENTE
+--------------------
+Esta lista es preliminar. No implica que todos los paquetes enumerados sean
+necesarios en la versión final. Se confirmará revisando los package.xml,
+CMakeLists.txt, archivos launch, plugins declarados y modelos del workspace.
