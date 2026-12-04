@@ -1,6 +1,6 @@
 # ProyectoFinalClasificadorCNN
 
-Robot móvil autónomo para detectar, recoger y clasificar residuos en un laboratorio simulado, desarrollado con ROS Noetic y Gazebo Classic.
+Robot móvil autónomo para detectar, recoger, transportar y clasificar residuos en un laboratorio simulado, desarrollado con ROS Noetic y Gazebo Classic.
 
 ## Objetivo
 
@@ -31,30 +31,20 @@ La seguridad de las personas tiene prioridad: el robot debe detenerse o replante
 - Gazebo Classic 11
 - Catkin
 - Python 3
-- OpenCV
+- OpenCV y NumPy
 
 ## Estructura del repositorio
 
-```text
-ProyectoFinalClasificadorCNN/
-├── catkin_ws/
-│   └── src/
-│       ├── clasificador_behavior/
-│       ├── clasificador_description/
-│       ├── clasificador_gazebo/
-│       ├── clasificador_manipulation/
-│       ├── clasificador_navigation/
-│       ├── clasificador_perception/
-│       ├── gazebo_sfm_plugin/
-│       ├── turtlebot3/
-│       ├── turtlebot3_simulations/
-│       ├── open_manipulator/
-│       └── ...
-├── documentacion/
-├── recursos/
-├── resultados/
-└── README.md
-```
+Los paquetes desarrollados específicamente para este proyecto son:
+
+- `catkin_ws/src/clasificador_behavior/`
+- `catkin_ws/src/clasificador_description/`
+- `catkin_ws/src/clasificador_gazebo/`
+- `catkin_ws/src/clasificador_manipulation/`
+- `catkin_ws/src/clasificador_navigation/`
+- `catkin_ws/src/clasificador_perception/`
+
+Los paquetes de terceros y librerías descargadas no se incorporan como código fuente del proyecto. Sus nombres y función se documentan únicamente en el archivo de texto `LIBRERIAS.txt`.
 
 ## Preparación del espacio de trabajo
 
@@ -62,22 +52,25 @@ Clona el repositorio y entra en el workspace:
 
 ```bash
 git clone https://github.com/GerardOlivera/Robot-de-clasificaci-n-CNN-ros-noetic.git
-cd Robot-de-clasificaci-n-CNN-ros-noetic/catkin_ws
+cd Robot-de-clasificaci-n-CNN-ros-noetic
 ```
 
-Carga ROS Noetic y compila:
+Carga ROS Noetic, inicializa Catkin si todavía no existe el archivo `catkin_ws/src/CMakeLists.txt`, y compila:
 
 ```bash
 source /opt/ros/noetic/setup.bash
+cd catkin_ws/src
+catkin_init_workspace
+cd ..
 catkin_make -j1 -l1
 source devel/setup.bash
 ```
 
-> La compilación y ejecución deben verificarse en el equipo de desarrollo con las dependencias ROS instaladas. Este README no afirma que todos los paquetes hayan superado todavía una prueba integral.
+Las dependencias externas deben estar instaladas antes de compilar. Consultar `LIBRERIAS.txt`.
 
 ## Lanzamientos principales
 
-Desde una terminal con el entorno ROS y el workspace cargados:
+Desde una terminal con ROS y el workspace cargados:
 
 ```bash
 roslaunch clasificador_gazebo laboratorio.launch
@@ -102,10 +95,6 @@ roslaunch clasificador_behavior sistema_completo.launch
 ```
 
 Los lanzamientos pueden requerir parámetros, dependencias y configuración adicional según el estado del entorno de simulación.
-
-## Documentación y recursos
-
-La carpeta `documentacion/` reúne notas de arquitectura, distribución del laboratorio y configuración. Las carpetas `recursos/` y `resultados/` contienen material auxiliar del proyecto.
 
 ## Estado
 
