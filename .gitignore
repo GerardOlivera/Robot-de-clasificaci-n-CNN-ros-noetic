@@ -1,0 +1,41 @@
+# Catkin / ROS
+build/
+devel/
+install/
+logs/
+.catkin_tools/
+*.bag
+*.active
+*.pid
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Gazebo
+*.log
+*.world.lock
+.gazebo/
+gazebo_gui.ini
+
+# Temporary files
+*.bak
+*.old
+*.orig
+*.swp
+*.swo
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Compiled files
+*.o
+*.a
+*.so
+*.so.*
