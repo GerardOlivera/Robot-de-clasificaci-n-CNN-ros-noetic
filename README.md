@@ -31,11 +31,26 @@ La seguridad de las personas tiene prioridad: el robot debe detenerse o replante
 - Gazebo Classic 11
 - Catkin
 - Python 3
-- OpenCV y NumPy
 
-## Estructura del repositorio
+## Contenido propio del repositorio
 
-Los paquetes desarrollados específicamente para este proyecto son:
+El repositorio está destinado a contener únicamente los archivos desarrollados específicamente para este proyecto, por ejemplo:
+
+- Mundo y configuración del laboratorio en Gazebo.
+- Modelos 3D diseñados para el proyecto y sus archivos de configuración.
+- Descripción e integración del robot.
+- Nodos y configuración de la cámara RGB.
+- Procesamiento de imágenes, detección de personas y detección de residuos.
+- Código de clasificación CNN, entrenamiento e inferencia.
+- Navegación, evasión de personas y obstáculos.
+- Control del manipulador, recogida y depósito de residuos.
+- Archivos launch, YAML, URDF y Xacro propios.
+
+Los recursos descargados de terceros (por ejemplo, meshes o modelos 3D) no se considerarán desarrollo propio. Su procedencia y licencia deben revisarse antes de incluirlos.
+
+## Paquetes propios previstos
+
+La organización prevista del workspace es:
 
 - `catkin_ws/src/clasificador_behavior/`
 - `catkin_ws/src/clasificador_description/`
@@ -44,58 +59,36 @@ Los paquetes desarrollados específicamente para este proyecto son:
 - `catkin_ws/src/clasificador_navigation/`
 - `catkin_ws/src/clasificador_perception/`
 
-Los paquetes de terceros y librerías descargadas no se incorporan como código fuente del proyecto. Sus nombres y función se documentan únicamente en el archivo de texto `LIBRERIAS.txt`.
+Esta lista describe la estructura prevista; la presencia y el estado de cada paquete deben comprobarse cuando se incorpore el código fuente del proyecto.
 
-## Preparación del espacio de trabajo
+## Dependencias externas
 
-Clona el repositorio y entra en el workspace:
+Las librerías y paquetes de terceros **no se copian dentro de este repositorio**. Deben instalarse en el equipo donde se ejecute el proyecto.
 
-```bash
-git clone https://github.com/GerardOlivera/Robot-de-clasificaci-n-CNN-ros-noetic.git
-cd Robot-de-clasificaci-n-CNN-ros-noetic
-```
+- [`LIBRERIAS.txt`](LIBRERIAS.txt): dependencias generales y librerías.
+- [`PAQUETES_EXTERNOS.txt`](PAQUETES_EXTERNOS.txt): paquetes externos de robótica y simulación.
+- [`INSTALACION.md`](INSTALACION.md): preparación del entorno e instalación.
 
-Carga ROS Noetic, inicializa Catkin si todavía no existe el archivo `catkin_ws/src/CMakeLists.txt`, y compila:
+Las listas de dependencias son una referencia inicial y deben validarse contra los archivos fuente y los archivos package.xml/CMakeLists.txt definitivos.
+
+## Preparación del workspace
+
+Después de instalar las dependencias y de incorporar los paquetes propios en `catkin_ws/src`, compila el workspace:
 
 ```bash
 source /opt/ros/noetic/setup.bash
-cd catkin_ws/src
-catkin_init_workspace
-cd ..
-catkin_make -j1 -l1
+cd catkin_ws
+rosdep install --from-paths src --ignore-src -r -y
+catkin_make
 source devel/setup.bash
 ```
 
-Las dependencias externas deben estar instaladas antes de compilar. Consultar `LIBRERIAS.txt`.
+Consulta [INSTALACION.md](INSTALACION.md) para los pasos completos.
 
-## Lanzamientos principales
+## Lanzamientos
 
-Desde una terminal con ROS y el workspace cargados:
-
-```bash
-roslaunch clasificador_gazebo laboratorio.launch
-```
-
-Para iniciar navegación:
-
-```bash
-roslaunch clasificador_navigation navigation.launch
-```
-
-Para iniciar la autonomía:
-
-```bash
-roslaunch clasificador_navigation autonomia.launch
-```
-
-El paquete de comportamiento también contiene el lanzamiento del sistema completo:
-
-```bash
-roslaunch clasificador_behavior sistema_completo.launch
-```
-
-Los lanzamientos pueden requerir parámetros, dependencias y configuración adicional según el estado del entorno de simulación.
+Los comandos de lanzamiento se documentarán aquí cuando los archivos launch propios estén incorporados y sus nombres hayan sido verificados. No se deben ejecutar nombres de launch supuestos.
 
 ## Estado
 
-Proyecto en desarrollo. La presencia de archivos en el repositorio no implica que todas las funciones estén integradas, compiladas o validadas de extremo a extremo.
+Proyecto en desarrollo. Este repositorio contiene actualmente la documentación inicial. Los paquetes y archivos fuente propios se incorporarán después de revisar el workspace original y separarlo de sus dependencias externas.
