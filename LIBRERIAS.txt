@@ -1,0 +1,51 @@
+LIBRERIAS Y DEPENDENCIAS EXTERNAS DEL PROYECTO
+================================================
+
+Este archivo documenta las librerias y paquetes de terceros utilizados o
+requeridos por ProyectoFinalClasificadorCNN. Sus codigos fuente no se incluyen
+como parte del desarrollo propio; deben instalarse desde sus fuentes oficiales
+o mediante los repositorios de paquetes correspondientes.
+
+ENTORNO BASE
+- Ubuntu 20.04.
+- ROS Noetic.
+- Gazebo Classic 11 y gazebo_ros.
+- Catkin / catkin_make.
+- Python 3.
+
+LIBRERIAS Y PAQUETES ROS
+- rospy y roscpp: comunicacion y nodos ROS.
+- actionlib y actionlib_msgs: ejecucion de acciones.
+- geometry_msgs, nav_msgs, sensor_msgs y std_msgs: mensajes ROS.
+- control_msgs y trajectory_msgs: control de articulaciones y trayectorias.
+- move_base y move_base_msgs: navegacion y acciones de navegacion.
+- gazebo_msgs y gazebo_ros: comunicacion con Gazebo.
+- tf y tf2_ros: transformaciones entre sistemas de coordenadas.
+- cv_bridge e image_transport: intercambio de imagenes entre ROS y OpenCV.
+- robot_state_publisher, urdf y xacro: descripcion y publicacion del estado del robot.
+- controller_manager, joint_state_controller, joint_trajectory_controller,
+  position_controllers y effort_controllers: control del manipulador.
+- OpenCV (cv2): procesamiento de imagenes.
+- NumPy: operaciones numericas y manejo de arreglos.
+
+PAQUETES EXTERNOS DEL ROBOT Y LA SIMULACION
+- TurtleBot3 y sus paquetes de descripcion, navegacion, SLAM y simulacion.
+- OpenManipulator y sus paquetes de descripcion, control y simulacion.
+- ROBOTIS Manipulator.
+- MoveIt, para herramientas y configuraciones de manipulacion compatibles.
+- turtlebot3_description y turtlebot3_manipulation_description: descripciones
+  externas del robot base y del conjunto de manipulacion.
+- roboticsgroup_gazebo_plugins / roboticsgroup_upatras_gazebo_plugins.
+- gazebo_ros_link_attacher, para acoplar y desacoplar modelos en Gazebo.
+- gazebo_sfm_plugin, para simulacion de movimiento de peatones mediante el
+  modelo Social Force Model.
+- LightSFM (lightsfm), dependencia del gazebo_sfm_plugin.
+
+NOTAS
+- Los paquetes clasificador_behavior, clasificador_description,
+  clasificador_gazebo, clasificador_manipulation, clasificador_navigation y
+  clasificador_perception contienen el desarrollo especifico del proyecto.
+- Los paquetes externos enumerados arriba se documentan aqui, pero no se
+  distribuyen como codigo fuente dentro del repositorio.
+- La disponibilidad exacta de algunos paquetes depende de la configuracion
+  ROS/Gazebo y de los componentes que se ejecuten en cada lanzamiento.
